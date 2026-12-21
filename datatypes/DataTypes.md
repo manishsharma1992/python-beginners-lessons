@@ -32,7 +32,7 @@ x = 2**1000          # fine
 print(x.bit_length())  # 1001 bits
 ```   
 
-2. float — 64-bit double
+2. `float` — 64-bit double
    
    Python’s float is an IEEE 754 double-precision floating-point number (same as Java’s double):
    
@@ -46,6 +46,40 @@ print(x.bit_length())  # 1001 bits
 - Larger integers are allocated on the heap and can grow.
 - Floats are fixed-size 64-bit objects.
 - There is no stack-allocated primitive like in Java/C++.
+
+3. `BigInteger` → Python’s built-in `int`
+   
+   Python’s int already has arbitrary precision. There is no separate BigInteger class because the normal integer type does the same job.
+   
+```python
+# Java: new BigInteger("123456789012345678901234567890")
+x = 123456789012345678901234567890
+print(x ** 100)          # works fine, no overflow
+print(x.bit_length())    # number of bits used
+```
+
+| Feature             | Java BigInteger | Python int     |
+| ------------------- | --------------- | -------------- |
+| Arbitrary precision | Yes             | Yes (built-in) |
+| Separate class      | Yes             | No need        |
+| Overflow            | Never           | Never          |
+
+4. `BigDecimal` → `decimal.Decimal`
+   
+   Python does not have a built-in decimal type with arbitrary precision in the core language, but the standard library provides exactly this:
+
+```python
+from decimal import Decimal, getcontext
+
+# Java: new BigDecimal("0.1")
+a = Decimal("0.1")
+b = Decimal("0.2")
+print(a + b)             # 0.3   (exact)
+
+# Control precision
+getcontext().prec = 50
+print(Decimal(1) / Decimal(3))
+```
 
 ### Examples of integer and floats
 
