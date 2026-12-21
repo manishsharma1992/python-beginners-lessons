@@ -88,6 +88,8 @@ Modulus: 1 <class 'int'>
 
 #### Incrementing a integer
 
+##### Incrementing by addition
+
 ```python
 num = 1;
 num += 1 # Incrementing the value of num by 1.
@@ -97,6 +99,19 @@ print("Incremented num:", num, type(num))
 ```text
 manishsharma@MacBook-Air python-beginners-lessons % python datatypes/integers_and_floats.py 
 Incremented num: 2 <class 'int'>
+```
+
+##### Incrementing by multiplication
+
+```python
+num = 3
+num *= 3 # Multiplication assignment operator multiplies the variable by a value and assigns the result back to the variable.
+print("Multiplication Assignment (num *= 3):", num)
+```
+
+```text
+manishsharma@MacBook-Air python-beginners-lessons % python datatypes/integers_and_floats.py
+Multiplication Assignment (num *= 3): 9
 ```
 
 #### BODMAS - Order of Operations in Python (highest to lowest)
@@ -329,4 +344,33 @@ if a is None:
 if a is b:
     ...
 ```
+
+#### Type Casting integer and floats from string
+
+```python
+num_1 = '100'
+num_2 = '200'
+
+print(num_1 + num_2)
+```
+
+```text
+manishsharma@MacBook-Air python-beginners-lessons % python datatypes/integers_and_floats.py
+100200
+```
+
+as we can see above, `num_1` and `num_2` are actual strings, so Python concats them, there will be cases where we get the integer from text file which is a string, so we need to do some arithmetic operations
+
+```python
+num_1 = int('100')
+num_2 = int('200')
+
+print(num_1 + num_2)
+```
+
+```text
+manishsharma@MacBook-Air python-beginners-lessons % python datatypes/integers_and_floats.py
+300
+```
+
 
