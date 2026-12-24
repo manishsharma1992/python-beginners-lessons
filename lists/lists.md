@@ -170,7 +170,6 @@ print("Courses after sorted: ", courses)
 
 ```text
 (.venv) manishsharma@MacBook-Air python-beginners-lessons % python lists/lists.py
-=========================== Sorted Function ===========================
 Courses before sorted:  ['Math', 'Science', 'History', 'Art', 'Music']
 Sorted courses:  ['Art', 'History', 'Math', 'Music', 'Science']
 Courses after sorted:  ['Math', 'Science', 'History', 'Art', 'Music']
@@ -411,6 +410,77 @@ Art
 Music
 ```
 
+most of the times we want index and value both, so above example resembles `for-each` loop in `Java` , in `Python` if we want both index and the value we will use `enumerate` built-in function
+
+```python
+courses = ['Math', 'Science', 'History', 'Art', 'Music']
+print(divider, "For Loop - With Index", divider)
+print("Courses: ", courses)
+print("Iterating over courses with index: ")
+for index, course in enumerate(courses):
+	print(f"Index: {index}, Course: {course}")
+```
+
+```text
+=========================== For Loop - With Index ===========================
+Courses:  ['Math', 'Science', 'History', 'Art', 'Music']
+Iterating over courses with index:
+Index: 0, Course: Math
+Index: 1, Course: Science
+Index: 2, Course: History
+Index: 3, Course: Art
+Index: 4, Course: Music
+```
+
+we can also have customised index too in our `enumerate` built-in function 
+
+```python
+courses = ['Math', 'Science', 'History', 'Art', 'Music']
+print(divider, "For Loop - With Customized index", divider)
+print("Courses : ", courses)
+print("Iterating over courses with customized index:")
+for index, course in enumerate(courses, start=1):
+	print(f"Index: {index}, Course: {course}")
+```
+
+```text
+=========================== For Loop - With Customized index ===========================
+Courses :  ['Math', 'Science', 'History', 'Art', 'Music']
+Iterating over courses with customized index:
+Index: 1, Course: Math
+Index: 2, Course: Science
+Index: 3, Course: History
+Index: 4, Course: Art
+Index: 5, Course: Music
+```
+
+we can convert list to string using `join` built-in function of `str`
+
+```python
+courses = ['Math', 'Science', 'History', 'Art', 'Music']
+print("Courses: ", courses)
+courses_str = ' | '.join(courses)
+print("Courses as string: ", courses_str)
+```
+
+```text
+Courses:  ['Math', 'Science', 'History', 'Art', 'Music']
+Courses as string:  Math | Science | History | Art | **Music**
+```
+
+if we want to convert the same string back to list again we can use `split` built-in function of `str`
+
+```python
+print(divider, "Split Method", divider)
+print("Courses string: ", courses_str)
+courses_list = courses_str.split(' | ')
+print("Courses as list: ", courses_list)
+```
+
+```text
+Courses string:  Math | Science | History | Art | Music
+Courses as list:  ['Math', 'Science', 'History', 'Art', 'Music']
+```
 
 
 ---

@@ -124,3 +124,30 @@ print("Iterating over courses:")
 courses_list_str = ''
 for course in courses:
     print(course)
+
+courses = ['Math', 'Science', 'History', 'Art', 'Music']
+# `for` loop with index 
+print(divider, "For Loop - With Index", divider)
+print("Courses: ", courses)
+print("Iterating over courses with index: ", new_line_char)
+for index, course in enumerate(courses):
+    print(f"Index: {index}, Course: {course}")
+
+# `for` loop with customized index
+print(divider, "For Loop - With Customized index", divider)
+print("Courses : ", courses)
+print("Iterating over courses with customized index:")
+for index, course in enumerate(courses, start=1):
+    print(f"Index: {index}, Course: {course}")
+
+# `join` method concatenates the elements of the list into a single string with a specified separator
+print(divider, "Join Method", divider)
+print("Courses: ", courses)
+courses_str = ' | '.join(courses)
+print("Courses as string: ", courses_str)
+
+# `split` method splits a string into a list of substrings based on a specified separator
+print(divider, "Split Method", divider)
+print("Courses string: ", courses_str)
+courses_list = courses_str.split(' | ') 
+print("Courses as list: ", courses_list)
