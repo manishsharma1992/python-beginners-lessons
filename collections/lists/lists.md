@@ -1,8 +1,7 @@
-
+# List
 Lists and Tuples allow us to work with sequential data, and Sets allow us to work with unordered unique values.
 
 ---
-# List
 ## Modifying list content
 
 ### `append` method
